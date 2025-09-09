@@ -190,6 +190,7 @@ Web-Profile-Padukuhan-Krapakan/
 ## 👥 Kontributor
 
 - **DzakaAl** - Initial development dan maintenance
+- **A  ** - 
 - **Padukuhan Krapakan** - Content dan requirements
 
 ## 📞 Kontak & Support
@@ -212,4 +213,4 @@ Terima kasih kepada seluruh warga Padukuhan Krapakan yang telah memberikan dukun
 
 **© 2025 Padukuhan Krapakan - Kelurahan Caturharjo, Pandak, Bantul, DIY**
 
-*Website ini dibuat dengan ❤️ untuk kemajuan dan transparansi Padukuhan Krapakan*
+*Website ini untuk kemajuan dan transparansi Padukuhan Krapakan*
