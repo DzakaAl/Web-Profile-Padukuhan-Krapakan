@@ -4,7 +4,6 @@ import ProfileView from "../views/ProfileView.vue";
 import PetaDusunView from "../views/PetaDusunView.vue";
 import FasilitasView from "../views/FasilitasView.vue";
 import KegiatanView from "../views/KegiatanView.vue";
-import KontakView from "../views/KontakView.vue";
 
 const routes = [
   {
@@ -31,11 +30,6 @@ const routes = [
     path: "/kegiatan",
     name: "Kegiatan",
     component: KegiatanView,
-  },
-  {
-    path: "/kontak",
-    name: "Kontak",
-    component: KontakView,
   },
 ];
 

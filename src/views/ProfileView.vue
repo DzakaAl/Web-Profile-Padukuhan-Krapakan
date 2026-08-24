@@ -1,843 +1,305 @@
 <template>
-  <div class="main-content">
-    <!-- Modern Header -->
-    <div style="background: var(--primary-color)" class="text-white">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-12 text-center text-white py-5">
-            <div class="fade-in">
-              <h1 class="display-4 fw-bold mb-3">
-                Profile Lengkap Padukuhan Krapakan
-              </h1>
-              <p class="lead">
-                Jelajahi profil lengkap Padukuhan Krapakan, mencakup deskripsi
-                wilayah, data demografis, persebaran penduduk berdasarkan jenis
-                kelamin, mata pencaharian, dan statistik penting lainnya.
-              </p>
-            </div>
-          </div>
-        </div>
+  <div>
+    <!-- Page Header -->
+    <section class="relative overflow-hidden bg-emerald-950 pb-16 pt-32 sm:pb-20 sm:pt-40">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-72 w-72 animate-float rounded-full bg-white/5 blur-2xl"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div v-reveal class="container relative text-center">
+        <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Profile Lengkap Padukuhan Krapakan
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl leading-relaxed text-white/75">
+          Jelajahi profil lengkap Padukuhan Krapakan, mencakup deskripsi
+          wilayah, data demografis, persebaran penduduk berdasarkan jenis
+          kelamin, mata pencaharian, dan statistik penting lainnya.
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="container py-5">
+    <div class="container relative py-16">
+      <div class="pointer-events-none absolute inset-0 bg-dots" aria-hidden="true" />
+
       <!-- Loading State -->
-      <div v-if="loading" class="text-center py-5">
-        <div
-          class="spinner-border"
-          style="color: var(--primary-color)"
-          role="status"
-        >
-          <span class="visually-hidden">Loading...</span>
-        </div>
-        <p class="mt-3">Memuat data...</p>
+      <div v-if="loading" class="relative flex flex-col items-center gap-4 py-24 text-slate-400">
+        <span class="h-12 w-12 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-950" />
+        <p class="text-sm font-semibold">Memuat data...</p>
       </div>
 
       <!-- Error State -->
-      <div v-else-if="error" class="alert alert-danger modern-card">
-        <i class="fas fa-exclamation-triangle me-2"></i>
+      <div v-else-if="error" class="relative rounded-3xl border-l-4 border-red-400 bg-red-50 p-6 text-red-600 shadow-premium">
         {{ error }}
       </div>
 
       <!-- Profile Content -->
-      <div v-else-if="profile" class="row">
-        <!-- Main Content Area -->
-        <div class="col-lg-8">
+      <div v-else-if="profile" class="relative grid gap-8 lg:grid-cols-3">
+        <!-- Main Content -->
+        <div class="space-y-8 lg:col-span-2">
           <!-- Deskripsi Wilayah -->
-          <div class="row g-4">
-            <div class="col-12 mb-4">
-              <div class="service-card-modern">
-                <div class="service-content">
-                  <h4 class="service-title">
-                    <i class="fas fa-map-marked-alt me-2"></i>Deskripsi Wilayah
-                  </h4>
-                  <p class="service-description">{{ profile.deskripsi }}</p>
-                </div>
-              </div>
+          <article v-reveal class="rounded-3xl border border-slate-100 bg-white p-8 shadow-premium sm:p-10">
+            <div class="flex items-center gap-4">
+              <span class="icon-disc">
+                <BaseIcon name="map" :size="19" :stroke-width="1.6" class="text-emerald-950" />
+              </span>
+              <h4 class="text-lg font-extrabold text-slate-900">Deskripsi Wilayah</h4>
             </div>
+            <p class="mt-5 text-justify leading-relaxed text-slate-600">
+              {{ profile.deskripsi }}
+            </p>
+          </article>
 
-            <!-- Statistik Utama -->
-            <div class="col-12 mb-4">
-              <div class="row g-3">
-                <div class="col-md-3">
-                  <div class="stat-card">
-                    <div class="stat-icon">
-                      <i class="fas fa-users"></i>
-                    </div>
-                    <div class="stat-content">
-                      <h3 class="stat-number">{{ profile.jumlahPenduduk }}</h3>
-                      <p class="stat-label">Total Penduduk</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="stat-card">
-                    <div class="stat-icon">
-                      <i class="fas fa-home"></i>
-                    </div>
-                    <div class="stat-content">
-                      <h3 class="stat-number">{{ profile.jumlahKK }}</h3>
-                      <p class="stat-label">Kepala Keluarga</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="stat-card">
-                    <div class="stat-icon">
-                      <i class="fas fa-expand-arrows-alt"></i>
-                    </div>
-                    <div class="stat-content">
-                      <h3 class="stat-number">{{ profile.luas }}</h3>
-                      <p class="stat-label">Luas Wilayah</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="stat-card">
-                    <div class="stat-icon">
-                      <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <div class="stat-content">
-                      <h3 class="stat-number">{{ profile.kepadatan }}</h3>
-                      <p class="stat-label">Kepadatan</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <!-- Statistik Utama -->
+          <div v-reveal-stagger="{ each: 0.08 }" class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <div
+              v-for="stat in mainStats"
+              :key="stat.label"
+              class="rounded-3xl border border-slate-100 bg-white p-4 text-center shadow-premium sm:p-6"
+            >
+              <span class="icon-disc-sm mx-auto">
+                <BaseIcon :name="stat.icon" :size="17" :stroke-width="1.6" class="text-emerald-950" />
+              </span>
+              <p :ref="(el) => setStatRef(el, stat)" class="mt-3 text-xl font-extrabold tracking-tight text-emerald-950 sm:text-2xl">
+                0{{ stat.suffix }}
+              </p>
+              <p class="mt-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                {{ stat.label }}
+              </p>
             </div>
+          </div>
 
+          <div class="grid gap-8 xl:grid-cols-2">
             <!-- Data Demografis -->
-            <div class="col-lg-6 mb-4">
-              <div class="service-card-modern">
-                <div class="service-content">
-                  <h4 class="service-title">
-                    <i class="fas fa-chart-pie me-2"></i>Data Demografis
-                  </h4>
-                  <p class="service-description mb-3">
-                    Distribusi penduduk berdasarkan jenis kelamin dan usia
-                  </p>
+            <article v-reveal class="rounded-3xl border border-slate-100 bg-white p-8 shadow-premium">
+              <div class="flex items-center gap-4">
+                <span class="icon-disc">
+                  <BaseIcon name="chart-pie" :size="19" :stroke-width="1.6" class="text-emerald-950" />
+                </span>
+                <div>
+                  <h4 class="text-lg font-extrabold text-slate-900">Data Demografis</h4>
+                  <p class="mt-0.5 text-xs text-slate-400">Jenis kelamin dan kelompok usia</p>
+                </div>
+              </div>
 
-                  <!-- Gender Distribution -->
-                  <div class="demo-section mb-4">
-                    <h6 class="demo-title">Berdasarkan Jenis Kelamin</h6>
-                    <div class="gender-stats">
-                      <div class="gender-item">
-                        <div class="gender-icon male">
-                          <i class="fas fa-male"></i>
-                        </div>
-                        <div class="gender-info">
-                          <span class="gender-number">{{
-                            profile.lakiLaki
-                          }}</span>
-                          <span class="gender-label">Laki-laki</span>
-                          <span class="gender-percent"
-                            >({{ profile.persentaseLakiLaki }}%)</span
-                          >
-                        </div>
-                      </div>
-                      <div class="gender-item">
-                        <div class="gender-icon female">
-                          <i class="fas fa-female"></i>
-                        </div>
-                        <div class="gender-info">
-                          <span class="gender-number">{{
-                            profile.perempuan
-                          }}</span>
-                          <span class="gender-label">Perempuan</span>
-                          <span class="gender-percent"
-                            >({{ profile.persentasePerempuan }}%)</span
-                          >
-                        </div>
-                      </div>
-                    </div>
+              <p class="mt-7 text-xs font-bold uppercase tracking-widest text-slate-400">Berdasarkan Jenis Kelamin</p>
+              <div class="mt-4 space-y-5">
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span class="text-sm font-bold text-slate-700">Laki-laki</span>
+                    <span class="text-xs font-semibold text-slate-400">
+                      {{ profile.lakiLaki }} ({{ profile.persentaseLakiLaki }}%)
+                    </span>
                   </div>
-
-                  <!-- Age Distribution -->
-                  <div class="demo-section">
-                    <h6 class="demo-title">Berdasarkan Kelompok Usia</h6>
-                    <div class="age-stats">
-                      <div class="age-item">
-                        <span class="age-range">0-14 tahun</span>
-                        <span class="age-number">{{ profile.usia0_14 }}</span>
-                      </div>
-                      <div class="age-item">
-                        <span class="age-range">15-64 tahun</span>
-                        <span class="age-number">{{ profile.usia15_64 }}</span>
-                      </div>
-                      <div class="age-item">
-                        <span class="age-range">65+ tahun</span>
-                        <span class="age-number">{{
-                          profile.usia65_plus
-                        }}</span>
-                      </div>
-                    </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      class="h-full rounded-full bg-emerald-950"
+                      :style="{ width: profile.persentaseLakiLaki + '%' }"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span class="text-sm font-bold text-slate-700">Perempuan</span>
+                    <span class="text-xs font-semibold text-slate-400">
+                      {{ profile.perempuan }} ({{ profile.persentasePerempuan }}%)
+                    </span>
+                  </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      class="h-full rounded-full bg-amber-400"
+                      :style="{ width: profile.persentasePerempuan + '%' }"
+                    />
                   </div>
                 </div>
               </div>
-            </div>
+
+              <p class="mt-6 text-xs font-bold uppercase tracking-widest text-slate-400">Berdasarkan Kelompok Usia</p>
+              <ul class="mt-3 space-y-2">
+                <li
+                  v-for="age in ageGroups"
+                  :key="age.label"
+                  class="flex items-center justify-between rounded-xl bg-slate-50/70 px-4 py-3"
+                  :style="{ borderColor: age.color }"
+                >
+                  <span class="text-sm font-semibold text-slate-600">{{ age.label }}</span>
+                  <span class="text-sm font-extrabold" :style="{ color: age.color }">{{ age.value }}</span>
+                </li>
+              </ul>
+            </article>
 
             <!-- Mata Pencaharian -->
-            <div class="col-lg-6 mb-4">
-              <div class="service-card-modern">
-                <div class="service-content">
-                  <h4 class="service-title">
-                    <i class="fas fa-briefcase me-2"></i>Mata Pencaharian
-                  </h4>
-                  <p class="service-description mb-3">
-                    Distribusi mata pencaharian penduduk Krapakan
-                  </p>
+            <article v-reveal="{ delay: 0.1 }" class="rounded-3xl border border-slate-100 bg-white p-8 shadow-premium">
+              <div class="flex items-center gap-4">
+                <span class="icon-disc">
+                  <BaseIcon name="briefcase" :size="19" :stroke-width="1.6" class="text-emerald-950" />
+                </span>
+                <div>
+                  <h4 class="text-lg font-extrabold text-slate-900">Mata Pencaharian</h4>
+                  <p class="mt-0.5 text-xs text-slate-400">Distribusi pekerjaan penduduk</p>
+                </div>
+              </div>
 
-                  <div class="occupation-list">
+              <ul class="mt-7 space-y-5">
+                <li v-for="occupation in occupations" :key="occupation.jenis">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="truncate text-sm font-bold text-slate-700">{{ occupation.jenis }}</span>
+                    <span class="shrink-0 text-xs font-extrabold" :style="{ color: occupation.hex }">
+                      {{ occupation.persentase }}%
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-400">{{ occupation.jumlah }}</p>
+                  <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      v-for="(occupation, index) in profile.mataPencaharian"
-                      :key="index"
-                      class="occupation-item"
-                    >
-                      <div
-                        class="occupation-icon"
-                        :class="occupation.colorClass"
-                      >
-                        <i :class="occupation.icon"></i>
-                      </div>
-                      <div class="occupation-info">
-                        <div class="occupation-header">
-                          <span class="occupation-name">{{
-                            occupation.jenis
-                          }}</span>
-                          <span class="occupation-percent"
-                            >{{ occupation.persentase }}%</span
-                          >
-                        </div>
-                        <div class="occupation-count">
-                          {{ occupation.jumlah }}
-                        </div>
-                        <div class="occupation-bar">
-                          <div
-                            class="occupation-progress"
-                            :style="{ width: occupation.persentase + '%' }"
-                            :class="occupation.colorClass"
-                          ></div>
-                        </div>
-                      </div>
-                    </div>
+                      class="h-full rounded-full"
+                      :class="occupation.bar"
+                      :style="{ width: occupation.persentase + '%' }"
+                    />
+                  </div>
+                </li>
+              </ul>
+
+              <!-- Insight Data (pindahan dari modal) -->
+              <div class="mt-7 rounded-2xl border border-slate-100 bg-slate-50/60 p-5">
+                <h6 class="text-sm font-extrabold text-slate-900">Insight Data</h6>
+                <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div class="rounded-xl px-4 py-3">
+                    <p class="text-xs leading-snug text-slate-500">
+                      <strong class="block text-slate-700">Sektor Dominan</strong>
+                      Pertanian (32%)
+                    </p>
+                  </div>
+                  <div class="rounded-xl px-4 py-3">
+                    <p class="text-xs leading-snug text-slate-500">
+                      <strong class="block text-slate-700">Keragaman Pekerjaan</strong>
+                      {{ occupations.length }} Jenis Profesi
+                    </p>
+                  </div>
+                  <div class="rounded-xl px-4 py-3">
+                    <p class="text-xs leading-snug text-slate-500">
+                      <strong class="block text-slate-700">Distribusi</strong>
+                      Cukup Merata
+                    </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
 
-        <!-- Sidebar with Profile Info -->
-        <div class="col-lg-4">
-          <div class="sidebar-sticky">
+        <!-- Sidebar -->
+        <aside class="lg:sticky lg:top-24 lg:self-start">
+          <div class="space-y-8">
             <!-- Informasi Administrasi -->
-            <div class="service-card-modern mb-4">
-              <div class="service-content">
-                <h4 class="service-title">Informasi Administrasi</h4>
-                <p class="service-description mb-3">
-                  Data administrasi wilayah Padukuhan Krapakan
-                </p>
+            <article v-reveal class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-premium">
+              <div class="bg-emerald-950 px-8 py-6">
+                <h4 class="text-base font-extrabold text-white">Informasi Administrasi</h4>
+              </div>
+              <dl class="divide-y divide-slate-50 px-8 py-2">
+                <div v-for="row in adminRows" :key="row.label" class="flex items-center justify-between gap-4 py-3.5">
+                  <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">{{ row.label }}</dt>
+                  <dd class="text-right text-sm font-bold text-emerald-950">{{ row.value }}</dd>
+                </div>
+              </dl>
+            </article>
 
-                <div class="admin-info-list">
-                  <div class="admin-info-item">
-                    <span class="info-label">Nama Padukuhan</span>
-                    <span class="info-value">{{ profile.nama }}</span>
-                  </div>
-                  <div class="admin-info-item">
-                    <span class="info-label">Kelurahan</span>
-                    <span class="info-value">{{ profile.desa }}</span>
-                  </div>
-                  <div class="admin-info-item">
-                    <span class="info-label">Kapanewon</span>
-                    <span class="info-value">{{ profile.kecamatan }}</span>
-                  </div>
-                  <div class="admin-info-item">
-                    <span class="info-label">Kabupaten</span>
-                    <span class="info-value">{{ profile.kabupaten }}</span>
-                  </div>
-                  <div class="admin-info-item">
-                    <span class="info-label">Provinsi</span>
-                    <span class="info-value">{{ profile.provinsi }}</span>
-                  </div>
-                  <div class="admin-info-item">
-                    <span class="info-label">Kode Pos</span>
-                    <span class="info-value">{{ profile.kodePos }}</span>
-                  </div>
+            <!-- Informasi Geografis -->
+            <article v-reveal="{ delay: 0.05 }" class="rounded-3xl border border-slate-100 bg-white p-8 shadow-premium">
+              <h4 class="text-base font-extrabold text-slate-900">Informasi Geografis</h4>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-slate-50 p-4 text-center">
+                  <p class="text-base font-extrabold text-slate-900">{{ profile.ketinggian }}</p>
+                  <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-slate-400">Ketinggian</p>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4 text-center">
+                  <p class="text-base font-extrabold text-slate-900">{{ profile.rasioKetergantungan }}</p>
+                  <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-slate-400">Rasio Ketergantungan</p>
                 </div>
               </div>
-            </div>
-
-            <!-- Statistik Wilayah -->
-            <div class="service-card-modern">
-              <div class="service-content">
-                <h5 class="service-title">Informasi Geografis</h5>
-                <div class="stats-list mt-3">
-                  <div class="stat-item-profile">
-                    <div class="stat-icon">
-                      <i class="fas fa-mountain"></i>
-                    </div>
-                    <div class="stat-details">
-                      <div class="stat-number">{{ profile.ketinggian }}</div>
-                      <div class="stat-label">Ketinggian</div>
-                    </div>
-                  </div>
-                  <div class="stat-item-profile">
-                    <div class="stat-icon">
-                      <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="stat-details">
-                      <div class="stat-number">
-                        {{ profile.rasioKetergantungan }}
-                      </div>
-                      <div class="stat-label">Rasio Ketergantungan</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Batas Wilayah -->
-                <div class="mt-4">
-                  <h6 class="mb-3">Batas Wilayah</h6>
-                  <div class="border-info">
-                    <div class="border-item">
-                      <i class="fas fa-arrow-up me-2"></i>
-                      <span class="border-direction">Utara:</span>
-                      <span class="border-location">{{
-                        profile.batasUtara
-                      }}</span>
-                    </div>
-                    <div class="border-item">
-                      <i class="fas fa-arrow-down me-2"></i>
-                      <span class="border-direction">Selatan:</span>
-                      <span class="border-location">{{
-                        profile.batasSelatan
-                      }}</span>
-                    </div>
-                    <div class="border-item">
-                      <i class="fas fa-arrow-right me-2"></i>
-                      <span class="border-direction">Timur:</span>
-                      <span class="border-location">{{
-                        profile.batasTimur
-                      }}</span>
-                    </div>
-                    <div class="border-item">
-                      <i class="fas fa-arrow-left me-2"></i>
-                      <span class="border-direction">Barat:</span>
-                      <span class="border-location">{{
-                        profile.batasBarat
-                      }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </article>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
 
-    <!-- Modal Detail Demografis -->
-    <div class="modal fade" id="demographicModal" tabindex="-1">
-      <div class="modal-dialog modal-xl">
-        <div class="modal-content modern-modal-clean">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-users"></i>Detail Data Demografis Padukuhan
-              Krapakan
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div v-if="profile" class="demographic-content">
-              <!-- Summary Stats -->
-              <div class="clean-stats-grid mb-4">
-                <div class="clean-stat-item">
-                  <div class="clean-stat-icon">
-                    <i class="fas fa-users"></i>
-                  </div>
-                  <div class="clean-stat-number">
-                    {{ profile.jumlahPenduduk }}
-                  </div>
-                  <div class="clean-stat-label">Total Penduduk</div>
-                </div>
-                <div class="clean-stat-item">
-                  <div class="clean-stat-icon">
-                    <i class="fas fa-home"></i>
-                  </div>
-                  <div class="clean-stat-number">{{ profile.jumlahKK }}</div>
-                  <div class="clean-stat-label">Kepala Keluarga</div>
-                </div>
-              </div>
-
-              <!-- Gender Distribution -->
-              <div class="row mb-4">
-                <div class="col-md-6">
-                  <div class="demographic-card gender-card">
-                    <div class="card-header">
-                      <h6>
-                        <i class="fas fa-venus-mars me-2"></i>Distribusi Jenis
-                        Kelamin
-                      </h6>
-                    </div>
-                    <div class="card-body">
-                      <div class="gender-item male">
-                        <div class="gender-icon">
-                          <i class="fas fa-mars"></i>
-                        </div>
-                        <div class="gender-details">
-                          <div class="gender-label">Laki-laki</div>
-                          <div class="gender-stats">
-                            <span class="count">{{ profile.lakiLaki }}</span>
-                            <span class="percentage"
-                              >({{ profile.persentaseLakiLaki }}%)</span
-                            >
-                          </div>
-                        </div>
-                        <div class="gender-bar">
-                          <div class="progress">
-                            <div
-                              class="progress-bar bg-info"
-                              :style="{
-                                width: profile.persentaseLakiLaki + '%',
-                              }"
-                            ></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="gender-item female">
-                        <div class="gender-icon">
-                          <i class="fas fa-venus"></i>
-                        </div>
-                        <div class="gender-details">
-                          <div class="gender-label">Perempuan</div>
-                          <div class="gender-stats">
-                            <span class="count">{{ profile.perempuan }}</span>
-                            <span class="percentage"
-                              >({{ profile.persentasePerempuan }}%)</span
-                            >
-                          </div>
-                        </div>
-                        <div class="gender-bar">
-                          <div class="progress">
-                            <div
-                              class="progress-bar bg-danger"
-                              :style="{
-                                width: profile.persentasePerempuan + '%',
-                              }"
-                            ></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Age Distribution -->
-                <div class="col-md-6">
-                  <div class="demographic-card age-card">
-                    <div class="card-header">
-                      <h6>
-                        <i class="fas fa-birthday-cake me-2"></i>Distribusi
-                        Kelompok Usia
-                      </h6>
-                    </div>
-                    <div class="card-body">
-                      <div class="age-item children">
-                        <div class="age-icon">
-                          <i class="fas fa-child"></i>
-                        </div>
-                        <div class="age-details">
-                          <div class="age-label">Anak-anak (0-14 Tahun)</div>
-                          <div class="age-count">
-                            {{ profile.usia0_14 }} jiwa
-                          </div>
-                        </div>
-                      </div>
-                      <div class="age-item adult">
-                        <div class="age-icon">
-                          <i class="fas fa-user-tie"></i>
-                        </div>
-                        <div class="age-details">
-                          <div class="age-label">Dewasa (15-64 Tahun)</div>
-                          <div class="age-count">
-                            {{ profile.usia15_64 }} jiwa
-                          </div>
-                        </div>
-                      </div>
-                      <div class="age-item elderly">
-                        <div class="age-icon">
-                          <i class="fas fa-user-alt"></i>
-                        </div>
-                        <div class="age-details">
-                          <div class="age-label">Lansia (65+ Tahun)</div>
-                          <div class="age-count">
-                            {{ profile.usia65_plus }} jiwa
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Additional Info -->
-              <div class="row">
-                <div class="col-12">
-                  <div class="demographic-card info-card">
-                    <div class="card-header">
-                      <h6>
-                        <i class="fas fa-chart-line me-2"></i>Informasi Tambahan
-                      </h6>
-                    </div>
-                    <div class="card-body">
-                      <div class="info-grid">
-                        <div class="info-item">
-                          <div class="info-icon density">
-                            <i class="fas fa-compress-arrows-alt"></i>
-                          </div>
-                          <div class="info-content">
-                            <span class="info-label">Kepadatan Penduduk</span>
-                            <span class="info-value">{{
-                              profile.kepadatan
-                            }}</span>
-                          </div>
-                        </div>
-                        <div class="info-item">
-                          <div class="info-icon ratio">
-                            <i class="fas fa-balance-scale"></i>
-                          </div>
-                          <div class="info-content">
-                            <span class="info-label">Rasio Ketergantungan</span>
-                            <span class="info-value">{{
-                              profile.rasioKetergantungan
-                            }}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer modern-footer">
-            <button
-              type="button"
-              class="btn btn-modern-secondary"
-              data-bs-dismiss="modal"
-            >
-              <i class="fas fa-times me-2"></i>Tutup
-            </button>
-            <button type="button" class="btn btn-modern-primary">
-              <i class="fas fa-download me-2"></i>Unduh Data
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Detail Mata Pencaharian -->
-    <div class="modal fade" id="occupationModal" tabindex="-1">
-      <div class="modal-dialog modal-xl">
-        <div class="modal-content modern-modal-clean">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-briefcase"></i>Detail Mata Pencaharian Penduduk
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div v-if="profile" class="occupation-content">
-              <!-- Header Info -->
-              <div class="clean-section-card mb-4">
-                <h6>
-                  <i class="fas fa-chart-pie"></i>Distribusi Mata Pencaharian
-                </h6>
-                <p class="text-muted mb-0">
-                  Berdasarkan data penduduk usia produktif di Padukuhan Krapakan
-                </p>
-              </div>
-
-              <!-- Occupation Cards -->
-              <div class="row g-4">
-                <div
-                  v-for="(occupation, index) in profile.mataPencaharian"
-                  :key="occupation.jenis"
-                  class="col-md-6 col-lg-3"
-                >
-                  <div class="occupation-card" :class="'occupation-' + index">
-                    <div class="occupation-icon-container">
-                      <div
-                        class="occupation-icon"
-                        :class="occupation.colorClass"
-                      >
-                        <i :class="occupation.icon"></i>
-                      </div>
-                      <div class="occupation-percentage">
-                        {{ occupation.persentase }}%
-                      </div>
-                    </div>
-                    <div class="occupation-details">
-                      <h6 class="occupation-title">{{ occupation.jenis }}</h6>
-                      <div class="occupation-count">
-                        {{ occupation.jumlah }}
-                      </div>
-                      <div class="occupation-progress">
-                        <div class="progress">
-                          <div
-                            class="progress-bar"
-                            :class="occupation.colorClass"
-                            :style="{ width: occupation.persentase + '%' }"
-                          ></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Additional Information -->
-              <div class="row mt-4">
-                <div class="col-12">
-                  <div class="occupation-insights">
-                    <div class="insights-header">
-                      <h6><i class="fas fa-lightbulb me-2"></i>Insight Data</h6>
-                    </div>
-                    <div class="insights-content">
-                      <div class="insight-item">
-                        <div class="insight-icon primary">
-                          <i class="fas fa-seedling"></i>
-                        </div>
-                        <div class="insight-text">
-                          <span class="insight-label">Sektor Dominan:</span>
-                          <span class="insight-value">Pertanian (32%)</span>
-                        </div>
-                      </div>
-                      <div class="insight-item">
-                        <div class="insight-icon success">
-                          <i class="fas fa-trending-up"></i>
-                        </div>
-                        <div class="insight-text">
-                          <span class="insight-label"
-                            >Keragaman Pekerjaan:</span
-                          >
-                          <span class="insight-value"
-                            >{{ profile.mataPencaharian.length }} Jenis
-                            Profesi</span
-                          >
-                        </div>
-                      </div>
-                      <div class="insight-item">
-                        <div class="insight-icon info">
-                          <i class="fas fa-balance-scale"></i>
-                        </div>
-                        <div class="insight-text">
-                          <span class="insight-label">Distribusi:</span>
-                          <span class="insight-value">Cukup Merata</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer modern-footer">
-            <button
-              type="button"
-              class="btn btn-modern-secondary"
-              data-bs-dismiss="modal"
-            >
-              <i class="fas fa-times me-2"></i>Tutup
-            </button>
-            <button type="button" class="btn btn-modern-primary">
-              <i class="fas fa-download me-2"></i>Unduh Laporan
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script>
-import { Modal } from "bootstrap";
+import BaseIcon from "../components/BaseIcon.vue";
+import { countUp } from "../composables/useGsap";
+import {
+  profileData,
+  statsTargets,
+} from "../data/profile";
 
 export default {
   name: "ProfileView",
+  components: { BaseIcon },
   data() {
     return {
-      profile: null,
-      loading: true,
+      profile: profileData,
+      loading: false,
       error: null,
+      statRefs: {},
     };
   },
-  mounted() {
-    // Gunakan data statis langsung tanpa API
-    this.profile = {
-      nama: "Krapakan",
-      desa: "Caturharjo",
-      kecamatan: "Pandak",
-      kabupaten: "Bantul",
-      provinsi: "Daerah Istimewa Yogyakarta",
-      kodePos: "55761",
-      luas: "8.7 Ha",
-      ketinggian: "150 mdpl",
-      batasUtara: "Padukuhan Grogol",
-      batasSelatan: "Padukuhan Kadipiro",
-      batasTimur: "Padukuhan Karanggayam",
-      batasBarat: "Padukuhan Botorejo",
-      deskripsi:
-        "Padukuhan Krapakan adalah sebuah wilayah administratif yang terletak di Kelurahan Caturharjo, Kapanewon Pandak, Kabupaten Bantul, Daerah Istimewa Yogyakarta. Padukuhan ini memiliki karakteristik sebagai daerah pedesaan dengan mayoritas penduduk bermata pencaharian sebagai buruh tani. Wilayah ini dikenal dengan kehidupan masyarakat yang harmonis dan masih menjaga nilai-nilai tradisi Jawa.",
-      jumlahPenduduk: "925 jiwa",
-      jumlahKK: "250 KK",
-      kepadatan: "106 jiwa/Ha",
-      lakiLaki: "465 jiwa",
-      perempuan: "460 jiwa",
-      persentaseLakiLaki: "50.3",
-      persentasePerempuan: "49.7",
-      usia0_14: "185 jiwa",
-      usia15_64: "650 jiwa",
-      usia65_plus: "90 jiwa",
-      rasioKetergantungan: "42.3",
-      mataPencaharian: [
-        {
-          jenis: "Buruh",
-          jumlah: "190 orang",
-          persentase: 30,
-          icon: "fas fa-hard-hat",
-          colorClass: "bg-success",
-        },
-        {
-          jenis: "Petani",
-          jumlah: "150 orang",
-          persentase: 24,
-          icon: "fas fa-seedling",
-          colorClass: "bg-primary",
-        },
-        {
-          jenis: "Pedagang",
-          jumlah: "95 orang",
-          persentase: 15,
-          icon: "fas fa-store",
-          colorClass: "bg-warning",
-        },
-        {
-          jenis: "Lainnya",
-          jumlah: "85 orang",
-          persentase: 13,
-          icon: "fas fa-ellipsis-h",
-          colorClass: "bg-info",
-        },
-      ],
-    };
-    this.loading = false;
-    this.error = null;
+  computed: {
+    mainStats() {
+      return [
+        { icon: "users", label: "Total Penduduk", target: statsTargets.penduduk, suffix: "", decimals: 0 },
+        { icon: "home", label: "Kepala Keluarga", target: statsTargets.kk, suffix: "", decimals: 0 },
+        { icon: "expand-arrows-alt", label: "Luas Wilayah", target: statsTargets.luasHa, suffix: " Ha", decimals: 1 },
+        { icon: "chart-bar", label: "Kepadatan", target: statsTargets.kepadatan, suffix: "", decimals: 0 },
+      ];
+    },
+    occupations() {
+      if (!this.profile) return [];
+      const palette = {
+        Buruh: { hex: "#0f172a", bar: "bg-gradient-to-r from-slate-500 to-slate-700" },
+        Petani: { hex: "#022c22", bar: "bg-gradient-to-r from-emerald-800 to-emerald-950" },
+        Pedagang: { hex: "#d97706", bar: "bg-gradient-to-r from-amber-400 to-amber-600" },
+        Lainnya: { hex: "#64748b", bar: "bg-gradient-to-r from-slate-300 to-slate-400" },
+      };
+      return this.profile.mataPencaharian.map((o) => ({
+        ...o,
+        ...(palette[o.jenis] || palette.Lainnya),
+      }));
+    },
+    ageGroups() {
+      if (!this.profile) return [];
+      const p = this.profile;
+      return [
+        { label: "0-14 tahun", value: p.usia0_14, color: "#d97706" },
+        { label: "15-64 tahun", value: p.usia15_64, color: "#022c22" },
+        { label: "65+ tahun", value: p.usia65_plus, color: "#94a3b8" },
+      ];
+    },
+    adminRows() {
+      if (!this.profile) return [];
+      const p = this.profile;
+      return [
+        { label: "Nama Padukuhan", value: p.nama },
+        { label: "Kelurahan", value: p.desa },
+        { label: "Kapanewon", value: p.kecamatan },
+        { label: "Kabupaten", value: p.kabupaten },
+        { label: "Provinsi", value: p.provinsi },
+        { label: "Kode Pos", value: p.kodePos },
+      ];
+    },
   },
   methods: {
-    showDemographicDetail() {
-      const modal = new Modal(document.getElementById("demographicModal"));
-      modal.show();
-    },
-    showOccupationDetail() {
-      const modal = new Modal(document.getElementById("occupationModal"));
-      modal.show();
+    setStatRef(el, stat) {
+      if (!el) return;
+      const key = stat.label;
+      if (this.statRefs[key]) return;
+      this.statRefs[key] = true;
+      countUp(el, stat.target, { decimals: stat.decimals, suffix: stat.suffix });
     },
   },
 };
 </script>
-
-<style scoped>
-.sidebar-sticky {
-  position: sticky;
-  top: 20px;
-}
-
-.admin-info-list {
-  max-height: 300px;
-  overflow-y: auto;
-}
-
-.admin-info-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #e9ecef;
-}
-
-.admin-info-item:last-child {
-  border-bottom: none;
-}
-
-.info-label {
-  font-weight: 500;
-  color: #6c757d;
-  font-size: 0.9rem;
-}
-
-.info-value {
-  font-weight: 600;
-  color: #212529;
-  font-size: 0.9rem;
-}
-
-.stats-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.stat-item-profile {
-  display: flex;
-  align-items: center;
-  padding: 1rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-  border-left: 3px solid var(--primary-color);
-}
-
-.stat-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--primary-color);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  margin-right: 1rem;
-  font-size: 1.1rem;
-}
-
-.stat-details {
-  flex: 1;
-}
-
-.stat-number {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 0.8rem;
-  color: #6c757d;
-  margin-top: 2px;
-}
-
-@media (max-width: 991.98px) {
-  .sidebar-sticky {
-    position: static;
-    margin-top: 2rem;
-  }
-}
-</style>

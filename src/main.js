@@ -1,13 +1,14 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import "@fortawesome/fontawesome-free/css/all.min.css";
-import "./assets/style.css";
+import "./plugins/gsap";
+import { reveal, revealStagger } from "./directives/reveal";
+import "./assets/main.css";
 
 const app = createApp(App);
 
 app.use(router);
+app.directive("reveal", reveal);
+app.directive("reveal-stagger", revealStagger);
 
 app.mount("#app");

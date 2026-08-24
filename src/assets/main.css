@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Disc ikon standar (pola kartu beranda) */
+  .icon-disc {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100/80 ring-1 ring-slate-200/70;
+  }
+
+  .icon-disc-sm {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100/80 ring-1 ring-slate-200/70;
+  }
+
+  /* Angka ghost dekoratif di pojok kartu */
+  .ghost-num {
+    @apply pointer-events-none absolute right-5 top-4 select-none text-3xl font-extrabold text-slate-100 sm:text-5xl;
+  }
+
+  /* Garis aksen amber di bawah judul kartu pengantar */
+  .accent-divider {
+    @apply mt-4 h-px w-14 bg-amber-400;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-dots-light {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-700;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-500 ring-offset-2 ring-offset-slate-50;
+  }
+
+  ::selection {
+    @apply bg-emerald-500/20 text-emerald-950;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-emerald-950;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-emerald-900;
+  }
+}

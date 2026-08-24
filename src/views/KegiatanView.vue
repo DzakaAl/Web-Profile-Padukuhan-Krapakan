@@ -1,510 +1,254 @@
 <template>
-  <div class="main-content">
-    <!-- Modern Header -->
-    <div style="background: var(--primary-color)" class="text-white">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-12 text-center text-white py-5">
-            <div class="fade-in">
-              <h1 class="display-4 fw-bold mb-3">Kegiatan Masyarakat</h1>
-              <p class="lead">
-                Berbagai kegiatan rutin dan acara khusus yang mempererat tali
-                silaturahmi dan gotong royong di Padukuhan Krapakan
-              </p>
-            </div>
-          </div>
-        </div>
+  <div>
+    <!-- Page Header -->
+    <section class="relative overflow-hidden bg-emerald-950 pb-16 pt-32 sm:pb-20 sm:pt-40">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-72 w-72 animate-float rounded-full bg-white/5 blur-2xl"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div v-reveal class="container relative text-center">
+        <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Kegiatan Masyarakat
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl leading-relaxed text-white/75">
+          Berbagai kegiatan rutin dan acara khusus yang mempererat tali
+          silaturahmi dan gotong royong di Padukuhan Krapakan
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="container py-5">
+    <div class="container relative py-16">
+      <div class="pointer-events-none absolute inset-0 bg-dots" aria-hidden="true" />
+
       <!-- Loading State -->
-      <div v-if="loading" class="text-center py-5">
-        <div
-          class="spinner-border"
-          style="color: var(--primary-color)"
-          role="status"
-        >
-          <span class="visually-hidden">Loading...</span>
-        </div>
-        <p class="mt-3">Memuat data...</p>
+      <div v-if="loading" class="relative flex flex-col items-center gap-4 py-24 text-slate-400">
+        <span class="h-12 w-12 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-950" />
+        <p class="text-sm font-semibold">Memuat data...</p>
       </div>
 
       <!-- Error State -->
-      <div v-else-if="error" class="alert alert-danger modern-card">
-        <i class="fas fa-exclamation-triangle me-2"></i>
+      <div v-else-if="error" class="relative rounded-3xl border-l-4 border-red-400 bg-red-50 p-6 text-red-600 shadow-premium">
         {{ error }}
       </div>
 
       <!-- Kegiatan Content -->
-      <div v-else-if="kegiatan" class="row">
-        <!-- Main Content Area -->
-        <div class="col-lg-8">
-          <!-- Kegiatan Cards -->
-          <div class="row g-4">
-            <div
-              v-for="(item, index) in kegiatan || []"
-              :key="index"
-              class="col-lg-6 mb-4"
+      <div v-else-if="kegiatan" class="relative grid gap-8 lg:grid-cols-3">
+        <!-- Main Content -->
+        <div class="space-y-8 lg:col-span-2">
+          <!-- Kartu Pengantar -->
+          <article v-reveal class="rounded-3xl border border-slate-100 bg-white p-6 shadow-premium sm:p-10">
+            <h4 class="text-lg font-extrabold text-slate-900">Kegiatan Masyarakat Padukuhan</h4>
+            <div class="accent-divider" aria-hidden="true" />
+            <p class="mt-5 leading-relaxed text-slate-600">
+              Padukuhan Krapakan rutin menyelenggarakan berbagai kegiatan
+              warga — mulai dari layanan kesehatan, kegiatan keagamaan,
+              hingga kerja bakti — untuk mempererat silaturahmi dan gotong
+              royong antarwarga.
+            </p>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-widest text-slate-400">
+              {{ kegiatan.length }} Kegiatan Rutin &middot; Terbuka untuk Semua Warga
+            </p>
+          </article>
+
+          <div v-reveal-stagger="{ each: 0.09 }" class="grid gap-6 md:grid-cols-2">
+            <article
+              v-for="(item, i) in kegiatan"
+              :key="item.nama"
+              class="relative flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white p-7 shadow-premium"
             >
-              <div class="service-card-modern">
-                <div class="service-icon-wrapper">
-                  <div class="service-icon" :class="getIconClass(index)">
-                    <i :class="getActivityIcon(item.nama)"></i>
-                  </div>
-                  <div class="service-glow"></div>
-                </div>
-                <div class="service-content">
-                  <h4 class="service-title">{{ item.nama }}</h4>
-                  <p class="service-description">{{ item.deskripsi }}</p>
-                  <div class="service-features">
-                    <span class="feature-tag">
-                      <i class="fas fa-clock me-1"></i>{{ item.jadwal }}
-                    </span>
-                    <span class="feature-tag">
-                      <i class="fas fa-users me-1"></i>Semua Warga
-                    </span>
-                    <span class="feature-tag">
-                      <i class="fas fa-map-marker-alt me-1"></i
-                      >{{ getActivityType(item.nama) }}
-                    </span>
-                  </div>
-                  <button @click="showDetail(item)" class="service-btn">
-                    <span>Lihat Detail</span>
-                    <i class="fas fa-arrow-right"></i>
-                  </button>
+              <span class="ghost-num" aria-hidden="true">
+                0{{ i + 1 }}
+              </span>
+              <div class="relative flex items-start gap-4">
+                <span class="icon-disc">
+                  <BaseIcon :name="getActivityIcon(item.nama)" :size="19" :stroke-width="1.6" class="text-emerald-950" />
+                </span>
+                <div>
+                  <h4 class="text-base font-extrabold text-slate-900">{{ item.nama }}</h4>
+                  <p class="mt-0.5 text-[11px] font-bold uppercase tracking-widest text-amber-600">
+                    {{ getActivityType(item.nama) }}
+                  </p>
                 </div>
               </div>
-            </div>
+              <p class="relative mt-4 flex-1 text-sm leading-relaxed text-slate-500">{{ item.deskripsi }}</p>
+              <div class="relative mt-5 space-y-1 border-t border-slate-100 pt-4 text-xs">
+                <p class="font-semibold text-slate-500">{{ item.jadwal }}</p>
+                <p class="text-slate-400">Terbuka untuk semua warga</p>
+              </div>
+              <button
+                type="button"
+                class="group relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-950 px-5 py-2.5 text-[11px] font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-900"
+                @click="showDetail(item)"
+              >
+                Lihat Detail
+                <BaseIcon name="arrow-right" :size="13" class="transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+            </article>
           </div>
         </div>
 
-        <!-- Sidebar with Weekly Schedule -->
-        <div class="col-lg-4">
-          <div class="sidebar-sticky">
+        <!-- Sidebar -->
+        <aside class="lg:sticky lg:top-24 lg:self-start">
+          <div class="space-y-8">
             <!-- Jadwal Minggu Ini -->
-            <div class="service-card-modern mb-4">
-              <div class="service-content">
-                <div
-                  class="d-flex justify-content-between align-items-center mb-3"
-                >
-                  <h4 class="service-title mb-0">Jadwal Minggu Ini</h4>
-                  <button
-                    @click="refreshSchedule"
-                    class="btn btn-outline-primary btn-sm"
-                    title="Refresh Jadwal"
-                  >
-                    <i class="fas fa-sync-alt"></i>
-                  </button>
+            <article v-reveal class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-premium">
+              <div class="flex items-start justify-between gap-3 bg-emerald-950 px-7 py-6">
+                <div>
+                  <h4 class="text-base font-extrabold text-white">
+                    Jadwal Minggu Ini
+                  </h4>
+                  <p class="mt-1 text-xs leading-relaxed text-emerald-100/80">
+                    Kegiatan terjadwal minggu ini di Padukuhan Krapakan
+                  </p>
                 </div>
-                <p class="service-description mb-3">
-                  Kegiatan terjadwal untuk minggu ini di Padukuhan Krapakan
-                </p>
+                <button
+                  type="button"
+                  title="Refresh Jadwal"
+                  class="group flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-all duration-300 hover:bg-white hover:text-emerald-950"
+                  @click="refreshSchedule"
+                >
+                  <BaseIcon name="sync" :size="15" class="transition-transform duration-500 group-hover:rotate-180" />
+                </button>
+              </div>
 
-                <div class="weekly-schedule">
-                  <div
-                    v-if="weeklySchedule.length === 0"
-                    class="text-center py-3 text-muted"
-                  >
-                    <i class="fas fa-calendar-times mb-2"></i>
-                    <p class="mb-0 small">
-                      Tidak ada jadwal kegiatan minggu ini
+              <div class="max-h-[400px] space-y-2.5 overflow-y-auto px-6 py-6">
+                <div v-if="weeklySchedule.length === 0" class="py-8 text-center text-slate-400">
+                  <BaseIcon name="calendar-times" :size="30" class="mx-auto" />
+                  <p class="mt-2 text-xs font-semibold">
+                    Tidak ada jadwal kegiatan minggu ini
+                  </p>
+                </div>
+                <div
+                  v-for="(schedule, index) in weeklySchedule"
+                  :key="index"
+                  class="flex items-center gap-4 rounded-2xl border-l-4 bg-slate-50/70 px-4 py-3.5 transition-colors duration-300 hover:bg-slate-100/80"
+                  :class="schedule.isToday ? 'border-emerald-500 !bg-emerald-50' : schedule.isSpecial ? 'border-amber-400' : 'border-transparent'"
+                >
+                  <div class="w-14 shrink-0 text-center">
+                    <span class="block text-sm font-extrabold text-emerald-700">{{ schedule.day }}</span>
+                    <span class="block text-[11px] font-medium text-slate-400">{{ schedule.date }}</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h6 class="flex items-center gap-1.5 truncate text-sm font-bold text-slate-700">
+                      <BaseIcon v-if="schedule.isSpecial" name="star" :size="13" class="shrink-0 text-amber-400" />
+                      {{ schedule.activity }}
+                    </h6>
+                    <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-400">
+                      <span class="inline-flex items-center gap-1">
+                        <BaseIcon name="clock" :size="11" />{{ schedule.time }}
+                      </span>
+                      <span class="inline-flex items-center gap-1">
+                        <BaseIcon name="map-pin" :size="11" />{{ schedule.location }}
+                      </span>
                     </p>
                   </div>
-                  <div
-                    v-for="(schedule, index) in weeklySchedule"
-                    :key="index"
-                    class="schedule-item mb-3"
-                    :class="{
-                      'schedule-today': schedule.isToday,
-                      'schedule-special': schedule.isSpecial,
-                    }"
-                  >
-                    <div class="d-flex align-items-center">
-                      <div class="schedule-day">
-                        <span class="day-name">{{ schedule.day }}</span>
-                        <span class="day-date">{{ schedule.date }}</span>
-                      </div>
-                      <div class="schedule-details flex-grow-1 ms-3">
-                        <h6 class="schedule-title mb-1">
-                          <i
-                            v-if="schedule.isSpecial"
-                            class="fas fa-star me-1"
-                            style="color: gold"
-                          ></i>
-                          {{ schedule.activity }}
-                        </h6>
-                        <div class="schedule-meta">
-                          <span class="schedule-time">
-                            <i class="fas fa-clock me-1"></i>{{ schedule.time }}
-                          </span>
-                          <span class="schedule-location ms-2">
-                            <i class="fas fa-map-marker-alt me-1"></i
-                            >{{ schedule.location }}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Last Update Info -->
-                <div class="text-center mt-3">
-                  <small class="text-muted">
-                    <i class="fas fa-clock me-1"></i>
-                    {{ lastUpdateInfo }} • Auto-refresh setiap hari
-                  </small>
                 </div>
               </div>
-            </div>
+
+              <p class="border-t border-slate-100 px-6 py-3.5 text-center text-[11px] text-slate-400">
+                {{ lastUpdateInfo }}
+              </p>
+            </article>
 
             <!-- Info Perkumpulan Seluruh Krapakan -->
-            <div class="service-card-modern mb-4">
-              <div class="service-content">
-                <div class="text-center mb-3">
-                  <div class="special-event-icon">
-                    <i class="fas fa-users-cog"></i>
-                  </div>
-                  <h5 class="service-title">
-                    <i class="fas fa-calendar-check me-2"></i>Perkumpulan
-                    Seluruh Krapakan
-                  </h5>
+            <article v-reveal="{ delay: 0.1 }" class="rounded-3xl border border-slate-100 bg-white p-7 text-center shadow-premium">
+              <h5 class="text-base font-extrabold text-slate-900">
+                Perkumpulan Seluruh Krapakan
+              </h5>
+              <div class="mx-auto mt-4 h-px w-12 bg-slate-200" aria-hidden="true" />
+
+              <dl class="mt-5 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-slate-50/80 p-4 leading-snug">
+                  <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Terakhir</dt>
+                  <dd class="mt-0.5 text-sm font-extrabold text-slate-700">
+                    {{ formatShortDate(perkumpulanInfo.lastDate) }}
+                  </dd>
                 </div>
-
-                <div class="special-event-info">
-                  <div class="row text-center">
-                    <div class="col-6">
-                      <div class="info-box">
-                        <i class="fas fa-history text-muted"></i>
-                        <p class="mb-1 small text-muted">Terakhir</p>
-                        <p class="mb-0 fw-bold">26 Agu 2025</p>
-                      </div>
-                    </div>
-                    <div class="col-6">
-                      <div class="info-box">
-                        <i class="fas fa-calendar-plus text-primary"></i>
-                        <p class="mb-1 small text-muted">Berikutnya</p>
-                        <p
-                          class="mb-0 fw-bold"
-                          style="color: var(--primary-color)"
-                        >
-                          {{ perkumpulanInfo.date.getDate() }}
-                          {{
-                            [
-                              "Jan",
-                              "Feb",
-                              "Mar",
-                              "Apr",
-                              "Mei",
-                              "Jun",
-                              "Jul",
-                              "Agu",
-                              "Sep",
-                              "Okt",
-                              "Nov",
-                              "Des",
-                            ][perkumpulanInfo.date.getMonth()]
-                          }}
-                          {{ perkumpulanInfo.date.getFullYear() }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="countdown-info text-center mt-3">
-                    <div class="countdown-badge">
-                      <i class="fas fa-clock me-1"></i>
-                      {{ perkumpulanInfo.daysUntil }} hari lagi
-                    </div>
-                  </div>
-
-                  <div class="mt-3">
-                    <small class="text-muted">
-                      <i class="fas fa-info-circle me-1"></i>
-                      Perkumpulan diselenggarakan setiap 35 hari sekali
-                    </small>
-                  </div>
+                <div class="rounded-2xl bg-emerald-950 p-4 leading-snug">
+                  <dt class="text-[11px] font-semibold uppercase tracking-wide text-emerald-200/70">Berikutnya</dt>
+                  <dd class="mt-0.5 text-sm font-extrabold text-white">
+                    {{ formatShortDate(perkumpulanInfo.date) }}
+                  </dd>
                 </div>
-              </div>
-            </div>
+              </dl>
 
-            <!-- Info Partisipasi -->
-            <div class="service-card-modern">
-              <div class="service-content text-center">
-                <div class="participation-icon mb-3">
-                  <i class="fas fa-handshake"></i>
-                </div>
-                <h5 class="service-title">
-                  <i class="fas fa-hands-helping me-2"></i>Mari Berpartisipasi
-                </h5>
-                <p class="service-description">
-                  Semua kegiatan terbuka untuk seluruh warga padukuhan. Mari
-                  berpartisipasi aktif dalam membangun kebersamaan.
-                </p>
+              <p class="mt-5 text-lg font-extrabold text-emerald-950">
+                {{ perkumpulanInfo.daysUntil }} hari lagi
+              </p>
 
-                <div class="participation-actions">
-                  <router-link
-                    to="/kontak"
-                    class="btn btn-primary btn-sm mb-2 w-100"
-                  >
-                    <i class="fas fa-phone me-2"></i>Informasi Lebih Lanjut
-                  </router-link>
-                </div>
-              </div>
-            </div>
+              <p class="mt-2 text-[11px] text-slate-400">
+                Perkumpulan diselenggarakan setiap 35 hari sekali
+              </p>
+            </article> 
           </div>
-        </div>
+        </aside>
       </div>
     </div>
 
     <!-- Modal Detail Kegiatan -->
-    <div class="modal fade" id="detailModal" tabindex="-1">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content modern-modal-clean">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i :class="getActivityIcon(selectedKegiatan?.nama)"></i>
-              {{ selectedKegiatan?.nama }}
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
+    <AppModal :open="detailOpen" max-width="lg" title="Detail Kegiatan" @close="detailOpen = false">
+      <div v-if="selectedKegiatan">
+        <div class="bg-emerald-950 px-5 py-6 text-center sm:px-8 sm:py-8">
+          <h5 class="text-lg font-extrabold text-white">{{ selectedKegiatan.nama }}</h5>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-amber-400">
+            {{ getActivityType(selectedKegiatan.nama) }}
+          </p>
+        </div>
+        <div class="max-h-[55vh] overflow-y-auto p-5 sm:p-8">
+          <dl class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div class="rounded-2xl bg-slate-50/70 px-5 py-4">
+              <dt class="text-[11px] font-bold uppercase tracking-widest text-emerald-950">Jadwal</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-600">{{ selectedKegiatan.jadwal }}</dd>
+            </div>
+            <div class="rounded-2xl bg-slate-50/70 px-5 py-4">
+              <dt class="text-[11px] font-bold uppercase tracking-widest text-emerald-950">Kategori</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-slate-600">{{ getActivityType(selectedKegiatan.nama) }}</dd>
+            </div>
+          </dl>
+          <div class="mt-5 rounded-2xl border border-slate-100 bg-slate-50/60 px-5 py-4">
+            <dt class="text-[11px] font-bold uppercase tracking-widest text-emerald-950">Deskripsi</dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-slate-600">{{ selectedKegiatan.deskripsi }}</dd>
           </div>
-          <div class="modal-body">
-            <div v-if="selectedKegiatan">
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <h6 class="fw-bold" style="color: var(--primary-color)">
-                    Jadwal
-                  </h6>
-                  <p class="mb-0">
-                    <i class="fas fa-clock me-1"></i>
-                    {{ selectedKegiatan.jadwal }}
-                  </p>
-                </div>
-                <div class="col-md-6 mb-3">
-                  <h6 class="fw-bold" style="color: var(--primary-color)">
-                    Kategori
-                  </h6>
-                  <p class="mb-0">
-                    <i class="fas fa-tags me-1"></i>
-                    {{ getActivityType(selectedKegiatan.nama) }}
-                  </p>
-                </div>
-              </div>
-              <div class="mb-3">
-                <h6 class="fw-bold" style="color: var(--primary-color)">
-                  Deskripsi
-                </h6>
-                <p>{{ selectedKegiatan.deskripsi }}</p>
-              </div>
-              <div class="mb-3">
-                <h6 class="fw-bold" style="color: var(--primary-color)">
-                  Peserta
-                </h6>
-                <p>
-                  <i class="fas fa-users me-1"></i>
-                  Terbuka untuk seluruh warga Padukuhan Krapakan
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer flex-column">
-            <!-- Contact Section -->
-            <div class="contact-section bg-light rounded p-3 mb-3 w-100">
-              <h6 class="text-center mb-3">
-                <i class="fas fa-phone me-2"></i>Informasi Kontak
-              </h6>
-              <div class="contact-info text-center">
-                <div class="contact-person mb-2">
-                  <strong>
-                    <i class="fas fa-crown me-2"></i>Bp. Wahyu Tri Cahyono
-                  </strong>
-                  <div class="text-muted small">Kepala Dukuh Krapakan</div>
-                </div>
-                <div class="contact-details">
-                  <div class="mb-1">
-                    <i class="fas fa-phone me-2"></i>
-                    <a href="tel:085875109561" class="text-decoration-none"
-                      >085875109561</a
-                    >
-                  </div>
-                  <div class="mb-1">
-                    <i class="fas fa-envelope me-2"></i>
-                    <a
-                      href="mailto:kepala.dukuh@padukuhankrapakan.my.id"
-                      class="text-decoration-none"
-                      >kepala.dukuh@padukuhankrapakan.my.id</a
-                    >
-                  </div>
-                  <div>
-                    <i class="fas fa-map-marker-alt me-2"></i>
-                    <span class="small"
-                      >Jl. Krapakan Utara No. 8, Caturharjo, Pandak</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="d-flex justify-content-center">
-              <button
-                type="button"
-                class="btn btn-secondary"
-                data-bs-dismiss="modal"
-              >
-                Tutup
-              </button>
-            </div>
+          <div class="mt-5 rounded-2xl bg-slate-50/70 px-5 py-4">
+            <dd class="text-sm font-semibold text-slate-600">
+              Terbuka untuk seluruh warga Padukuhan Krapakan
+            </dd>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Modal Cara Berpartisipasi -->
-    <div class="modal fade" id="participationModal" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content modern-modal-clean">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-users"></i>Cara Berpartisipasi
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <div class="steps">
-              <div class="step mb-3">
-                <div class="d-flex align-items-start">
-                  <div class="step-number me-3">
-                    <span class="badge bg-success rounded-circle">1</span>
-                  </div>
-                  <div>
-                    <h6 class="fw-bold">Hubungi Pengurus</h6>
-                    <p class="mb-0">
-                      Hubungi pengurus RT/RW atau kepala dukuh untuk mendaftar
-                      dalam kegiatan yang diinginkan.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="step mb-3">
-                <div class="d-flex align-items-start">
-                  <div class="step-number me-3">
-                    <span class="badge bg-success rounded-circle">2</span>
-                  </div>
-                  <div>
-                    <h6 class="fw-bold">Daftar Kegiatan</h6>
-                    <p class="mb-0">
-                      Daftarkan diri untuk kegiatan yang ingin diikuti.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="step mb-3">
-                <div class="d-flex align-items-start">
-                  <div class="step-number me-3">
-                    <span class="badge bg-success rounded-circle">3</span>
-                  </div>
-                  <div>
-                    <h6 class="fw-bold">Ikuti Kegiatan</h6>
-                    <p class="mb-0">
-                      Hadiri kegiatan sesuai jadwal yang telah ditentukan.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    </AppModal>
   </div>
 </template>
 
 <script>
-import { Modal } from "bootstrap";
+import AppModal from "../components/AppModal.vue";
+import BaseIcon from "../components/BaseIcon.vue";
+import { useToast } from "../composables/useToast";
+import {
+  kegiatanList,
+  recurringActivities,
+  participationSteps,
+} from "../data/kegiatan";
 
 export default {
   name: "KegiatanView",
+  components: { AppModal, BaseIcon },
   data() {
     return {
-      kegiatan: null,
-      loading: true,
+      kegiatan: kegiatanList,
+      loading: false,
       error: null,
       selectedKegiatan: null,
+      detailOpen: false,
+      participationOpen: false,
       weeklySchedule: [],
       refreshInterval: null,
-      // Template kegiatan rutin yang bisa dijadwalkan
-      recurringActivities: {
-        monday: [
-          // Tidak ada kegiatan rutin khusus hari Senin
-        ],
-        tuesday: [
-          {
-            activity: "Posyandu Balita",
-            time: "08:30",
-            location: "Pos Kesehatan",
-            frequency: "monthly", // setiap bulan tanggal 15
-            targetDate: 15,
-          },
-        ],
-        wednesday: [
-          // Tidak ada kegiatan rutin khusus hari Rabu
-        ],
-        thursday: [
-          // Tidak ada kegiatan rutin khusus hari Kamis
-        ],
-        friday: [
-          {
-            activity: "Yasinan",
-            time: "18:20",
-            location: "Masjid Al-Ridho",
-            frequency: "weekly",
-          },
-          {
-            activity: "Kerja Bakti Masjid",
-            time: "05:30",
-            location: "Masjid Al-Ridho",
-            frequency: "weekly",
-          },
-        ],
-        saturday: [
-          // Tidak ada kegiatan rutin khusus hari Sabtu
-        ],
-        sunday: [
-          {
-            activity: "Integrasi Layanan Primer",
-            time: "08:30",
-            location: "Balai Dukuh",
-            frequency: "monthly", // setiap bulan tanggal 21
-            targetDate: 21,
-          },
-        ],
-        // Kegiatan khusus dengan perhitungan 35 hari
-        special: [
-          {
-            activity: "Perkumpulan Seluruh Krapakan",
-            time: "19:00",
-            location: "Balai Dukuh",
-            frequency: "every35days",
-            lastDate: "2025-08-26", // Tanggal 26 Agustus 2025 + 35 hari = 30 Sep 2025
-          },
-        ],
-      },
+      participationSteps,
+      recurringActivities,
     };
   },
   computed: {
@@ -536,41 +280,6 @@ export default {
     },
   },
   mounted() {
-    // Gunakan data statis langsung tanpa API
-    this.kegiatan = [
-      {
-        nama: "Posyandu Balita",
-        jadwal: "Setiap tanggal 15, 08:30 WIB",
-        deskripsi:
-          "Pelayanan kesehatan terpadu untuk balita dan ibu hamil yang diselenggarakan setiap bulan untuk memantau tumbuh kembang anak dan kesehatan keluarga.",
-      },
-      {
-        nama: "Integrasi Layanan Primer",
-        jadwal: "Setiap tanggal 21, 08:30 WIB",
-        deskripsi:
-          "Layanan kesehatan terpadu yang mengintegrasikan berbagai pelayanan primer untuk meningkatkan derajat kesehatan masyarakat secara menyeluruh.",
-      },
-      {
-        nama: "Yasinan",
-        jadwal: "Setiap malam jumat, 18:20 WIB",
-        deskripsi:
-          "Kegiatan pembacaan surat Yasin bersama-sama yang dilaksanakan setiap malam Jumat untuk meningkatkan keimanan dan mempererat silaturahmi umat.",
-      },
-      {
-        nama: "Perkumpulan Seluruh Krapakan",
-        jadwal: "Setiap 35 hari sekali",
-        deskripsi:
-          "Pertemuan rutin seluruh warga Krapakan untuk membahas berbagai hal terkait kemajuan dan kesejahteraan padukuhan serta koordinasi kegiatan bersama.",
-      },
-      {
-        nama: "Kerja Bakti Masjid Ar-Ridho",
-        jadwal: "Setiap jumat, 05:30 WIB",
-        deskripsi:
-          "Kegiatan gotong royong membersihkan masjid dan lingkungan sekitar untuk menjaga kebersihan dan kenyamanan tempat ibadah bersama.",
-      },
-    ];
-    this.loading = false;
-
     // Generate weekly schedule and set today's activity
     this.updateTodaySchedule();
 
@@ -578,40 +287,44 @@ export default {
     this.setupAutoRefresh();
   },
   beforeUnmount() {
-    // Clean up interval when component is destroyed
+    // Clean up interval & timeout when component is destroyed
     if (this.refreshInterval) {
       clearInterval(this.refreshInterval);
+    }
+    if (this._midnightTimeout) {
+      clearTimeout(this._midnightTimeout);
+      this._midnightTimeout = null;
     }
   },
   methods: {
     getActivityIcon(nama) {
-      if (!nama) return "fas fa-calendar-alt";
+      if (!nama) return "calendar";
 
       const namaLower = nama.toLowerCase();
       if (namaLower.includes("posyandu")) {
-        return "fas fa-heartbeat";
+        return "heart-pulse";
       } else if (
         namaLower.includes("integrasi") ||
         namaLower.includes("layanan")
       ) {
-        return "fas fa-user-md";
+        return "user-md";
       } else if (namaLower.includes("yasinan")) {
-        return "fas fa-book-open";
+        return "book-open";
       } else if (
         namaLower.includes("perkumpulan") ||
         namaLower.includes("rapat")
       ) {
-        return "fas fa-users";
+        return "users";
       } else if (namaLower.includes("kerja bakti")) {
-        return "fas fa-broom";
+        return "broom";
       } else if (namaLower.includes("pengajian")) {
-        return "fas fa-mosque";
+        return "mosque";
       } else if (namaLower.includes("arisan")) {
-        return "fas fa-handshake";
+        return "handshake";
       } else if (namaLower.includes("festival")) {
-        return "fas fa-flag";
+        return "flag";
       }
-      return "fas fa-calendar-alt";
+      return "calendar";
     },
     getActivityType(nama) {
       if (!nama) return "Umum";
@@ -642,27 +355,12 @@ export default {
       }
       return "Umum";
     },
-    getIconClass(index) {
-      // Use only primary color for all icons
-      return "primary";
-    },
-    getBadgeStyle(index) {
-      const colors = [
-        "background: var(--primary-color)",
-        "background: var(--success-color)",
-        "background: var(--warning-color)",
-        "background: var(--info-color)",
-      ];
-      return colors[index % colors.length];
-    },
     showDetail(kegiatan) {
       this.selectedKegiatan = kegiatan;
-      const modal = new Modal(document.getElementById("detailModal"));
-      modal.show();
+      this.detailOpen = true;
     },
     showParticipationInfo() {
-      const modal = new Modal(document.getElementById("participationModal"));
-      modal.show();
+      this.participationOpen = true;
     },
     updateTodaySchedule() {
       const today = new Date();
@@ -852,16 +550,29 @@ export default {
     },
 
     getNextPerkumpulanInfo() {
-      const lastDate = "2025-08-26"; // Tanggal 26 Agustus 2025 + 35 hari = 30 Sep 2025
-      const nextDate = this.getNext35DayDate(lastDate);
+      const lastAnchor = "2025-08-26"; // Jangkar siklus 35 hari
+      const nextDate = this.getNext35DayDate(lastAnchor);
       const today = new Date();
 
       const daysUntil = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
 
+      // Perkumpulan terakhir = 35 hari sebelum acara yang akan datang
+      const lastDate = new Date(nextDate);
+      lastDate.setDate(lastDate.getDate() - 35);
+
       return {
         date: nextDate,
+        lastDate,
         daysUntil: Math.max(0, daysUntil), // Tidak boleh negatif
       };
+    },
+
+    formatShortDate(date) {
+      const months = [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
+      ];
+      return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
     },
 
     setupAutoRefresh() {
@@ -873,7 +584,8 @@ export default {
       const msUntilMidnight = tomorrow.getTime() - now.getTime();
 
       // Set timeout for first refresh at midnight
-      setTimeout(() => {
+      this._midnightTimeout = setTimeout(() => {
+        if (this._midnightTimeout === null) return;
         this.updateTodaySchedule();
 
         // Then refresh every 24 hours
@@ -898,270 +610,9 @@ export default {
       localStorage.setItem("lastScheduleUpdate", new Date().toDateString());
 
       // Show success notification
-      this.showToast("Jadwal berhasil diperbarui!");
-    },
-
-    showToast(message) {
-      // Create temporary toast element
-      const toast = document.createElement("div");
-      toast.innerHTML = `
-        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
-          <div class="toast show align-items-center text-white bg-success border-0" role="alert">
-            <div class="d-flex">
-              <div class="toast-body">
-                <i class="fas fa-check-circle me-2"></i>${message}
-              </div>
-              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.body.appendChild(toast);
-
-      // Auto remove after 3 seconds
-      setTimeout(() => {
-        if (toast.parentNode) {
-          toast.parentNode.removeChild(toast);
-        }
-      }, 3000);
+      const { show } = useToast();
+      show("Jadwal berhasil diperbarui!");
     },
   },
 };
 </script>
-
-<style scoped>
-.sidebar-sticky {
-  position: sticky;
-  top: 20px;
-}
-
-.weekly-schedule {
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.schedule-item {
-  padding: 12px;
-  border-radius: 8px;
-  background: #f8f9fa;
-  border-left: 3px solid transparent;
-  transition: all 0.3s ease;
-}
-
-.schedule-item:hover {
-  background: #e9ecef;
-  border-left-color: var(--primary-color);
-}
-
-.schedule-today {
-  background: rgba(var(--primary-color-rgb), 0.1) !important;
-  border-left-color: var(--primary-color) !important;
-}
-
-.schedule-day {
-  text-align: center;
-  min-width: 60px;
-}
-
-.day-name {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--primary-color);
-}
-
-.day-date {
-  display: block;
-  font-size: 0.8rem;
-  color: #6c757d;
-}
-
-.schedule-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #212529;
-  margin-bottom: 4px;
-}
-
-.schedule-meta {
-  font-size: 0.8rem;
-  color: #6c757d;
-}
-
-/* Refresh button styling */
-.btn-outline-primary {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
-  transition: all 0.3s ease;
-}
-
-.btn-outline-primary:hover {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-  color: white;
-  transform: rotate(360deg);
-}
-
-.btn-outline-primary:focus {
-  box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
-}
-
-.btn-outline-primary i {
-  transition: transform 0.3s ease;
-}
-
-.btn-outline-primary:hover i {
-  transform: rotate(180deg);
-}
-
-/* Empty state styling */
-.weekly-schedule .text-muted i {
-  font-size: 2rem;
-  color: #adb5bd;
-}
-
-/* Animation for schedule updates */
-.schedule-item {
-  transition: all 0.3s ease;
-  animation: slideInLeft 0.3s ease-out;
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.schedule-time,
-.schedule-location {
-  font-size: 0.75rem;
-}
-
-.participation-icon {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--success-color)
-  );
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-  color: white;
-  font-size: 1.5rem;
-}
-
-@media (max-width: 991.98px) {
-  .sidebar-sticky {
-    position: static;
-    margin-top: 2rem;
-  }
-}
-
-.schedule-icon {
-  width: 30px;
-  text-align: center;
-}
-
-.stat-box {
-  padding: 1rem;
-  border-radius: 8px;
-  background-color: #f8f9fa;
-}
-
-.step-number {
-  width: 30px;
-}
-
-.card {
-  border: none;
-  border-radius: 15px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
-}
-
-.btn {
-  transition: all 0.3s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.schedule-item {
-  padding: 0.5rem;
-  border-radius: 5px;
-  background-color: #f8f9fa;
-}
-
-/* Special event styling */
-.special-event-icon i {
-  font-size: 2rem;
-  color: var(--primary-color);
-  margin-bottom: 0.5rem;
-}
-
-.info-box {
-  padding: 0.75rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
-}
-
-.info-box i {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.countdown-badge {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    rgba(var(--primary-color-rgb), 0.8)
-  );
-  color: white;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.special-event-info .row {
-  margin: 0;
-}
-
-.special-event-info .col-6 {
-  padding: 0.25rem;
-}
-
-/* Schedule item with special styling */
-.schedule-item.schedule-special {
-  background: linear-gradient(
-    135deg,
-    rgba(var(--primary-color-rgb), 0.1),
-    rgba(var(--primary-color-rgb), 0.05)
-  );
-  border-left: 4px solid var(--primary-color);
-}
-
-.schedule-item.schedule-special .schedule-title {
-  color: var(--primary-color);
-  font-weight: 700;
-}
-</style>

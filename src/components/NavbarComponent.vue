@@ -1,404 +1,204 @@
 <template>
-  <nav class="modern-navbar navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <router-link class="navbar-brand fw-bold" to="/" @click="closeNavbar">
-        <div class="d-flex align-items-center">
-          <div class="logo-container me-3" style="width: 40px; height: 40px">
-            <img
-              src="/caturharjo.png"
-              alt="Logo Caturharjo"
-              style="width: 100%; height: 100%; object-fit: contain"
-            />
-          </div>
-          <div class="brand-text">
-            <div
-              class="brand-name fw-bold"
-              style="color: var(--secondary-color)"
-            >
-              Padukuhan Krapakan
-            </div>
-            <small class="brand-subtitle text-muted"
-              >Kelurahan Caturharjo</small
-            >
-          </div>
+  <header
+    ref="navbar"
+    class="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300"
+    :class="
+      solid
+        ? 'border-b border-slate-200/70 bg-white/85 shadow-glass backdrop-blur-xl'
+        : 'border-b border-transparent bg-transparent'
+    "
+  >
+    <nav class="container flex h-[76px] items-center justify-between gap-4">
+      <router-link to="/" class="flex shrink-0 items-center gap-3" @click="closeMenu">
+        <img
+          src="/caturharjo.png"
+          alt="Logo Caturharjo"
+          class="h-11 w-auto object-contain drop-shadow-sm"
+        />
+        <div class="leading-tight">
+          <p
+            class="text-[15px] font-extrabold tracking-tight transition-colors duration-300"
+            :class="solid ? 'text-emerald-950' : 'text-white'"
+          >
+            Padukuhan Krapakan
+          </p>
+          <p
+            class="text-xs font-medium transition-colors duration-300"
+            :class="solid ? 'text-slate-500' : 'text-emerald-100/80'"
+          >
+            Kelurahan Caturharjo
+          </p>
         </div>
       </router-link>
 
-      <button
-        class="navbar-toggler border-0"
-        type="button"
-        ref="navbarToggler"
-        @click="toggleNavbar"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <ul class="hidden items-center gap-7 lg:flex">
+        <li v-for="item in menus" :key="item.to">
+          <router-link
+            :to="item.to"
+            class="relative block py-2 text-sm font-semibold underline-offset-8 transition-colors duration-200"
+            :class="linkClass(item)"
+          >
+            {{ item.label }}
+          </router-link>
+        </li>
+      </ul>
 
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
+      <button
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-300 lg:hidden"
+        :class="
+          solid
+            ? 'border-slate-200 text-slate-600 hover:border-slate-300 hover:text-emerald-950'
+            : 'text-white hover:bg-white/10'
+        "
+        :aria-expanded="menuOpen ? 'true' : 'false'"
+        aria-label="Buka menu navigasi"
+        @click="toggleMenu"
+      >
+        <transition name="fade" mode="out-in">
+          <BaseIcon :key="menuOpen ? 'times' : 'menu'" :name="menuOpen ? 'times' : 'menu'" :size="20" />
+        </transition>
+      </button>
+    </nav>
+
+    <transition :css="false" @enter="onMenuEnter" @leave="onMenuLeave">
+      <div v-if="menuOpen" class="border-t border-slate-100 bg-white/95 backdrop-blur-xl lg:hidden">
+        <ul class="container flex flex-col py-3">
+          <li v-for="item in menus" :key="item.to">
             <router-link
-              class="modern-nav-link nav-link"
-              to="/"
-              exact-active-class="active"
-              @click="closeNavbar"
+              :to="item.to"
+              class="block border-b border-slate-50 px-1 py-3.5 text-sm font-semibold underline-offset-4 transition-colors last:border-b-0 hover:text-emerald-950 hover:underline"
+              :class="
+                isCurrent(item)
+                  ? 'text-emerald-950 decoration-amber-400 decoration-2'
+                  : 'text-slate-500'
+              "
+              @click="closeMenu"
             >
-              <div class="nav-link-content">
-                <span>Beranda</span>
-              </div>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link
-              class="modern-nav-link nav-link"
-              to="/profile"
-              active-class="active"
-              @click="closeNavbar"
-            >
-              <div class="nav-link-content">
-                <span>Profile</span>
-              </div>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link
-              class="modern-nav-link nav-link"
-              to="/peta-dusun"
-              active-class="active"
-              @click="closeNavbar"
-            >
-              <div class="nav-link-content">
-                <span>Peta Dusun</span>
-              </div>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link
-              class="modern-nav-link nav-link"
-              to="/fasilitas"
-              active-class="active"
-              @click="closeNavbar"
-            >
-              <div class="nav-link-content">
-                <span>Tempat dan Layanan</span>
-              </div>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link
-              class="modern-nav-link nav-link"
-              to="/kegiatan"
-              active-class="active"
-              @click="closeNavbar"
-            >
-              <div class="nav-link-content">
-                <span>Kegiatan</span>
-              </div>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link
-              class="modern-nav-link nav-link"
-              to="/kontak"
-              active-class="active"
-              @click="closeNavbar"
-            >
-              <div class="nav-link-content">
-                <span>Kontak</span>
-              </div>
+              {{ item.label }}
             </router-link>
           </li>
         </ul>
       </div>
-    </div>
-  </nav>
+    </transition>
+  </header>
 </template>
 
 <script>
+import BaseIcon from "./BaseIcon.vue";
+import { gsap, prefersReducedMotion } from "../plugins/gsap";
+import { mainMenus } from "../data/navigation";
+
 export default {
   name: "NavbarComponent",
-  methods: {
-    closeNavbar() {
-      // Tutup navbar mobile secara otomatis ketika link diklik
-      const navbarCollapse = document.getElementById("navbarNav");
-      if (navbarCollapse && navbarCollapse.classList.contains("show")) {
-        // Menggunakan class manipulation langsung karena lebih reliable
-        navbarCollapse.classList.remove("show");
-
-        // Tambahkan class collapsing untuk animasi
-        navbarCollapse.classList.add("collapsing");
-
-        // Hapus class collapsing setelah animasi selesai
-        setTimeout(() => {
-          navbarCollapse.classList.remove("collapsing");
-        }, 350);
-
-        // Update aria-expanded pada toggle button
-        const toggler = this.$refs.navbarToggler;
-        if (toggler) {
-          toggler.setAttribute("aria-expanded", "false");
-          toggler.classList.add("collapsed");
-        }
-      }
+  components: { BaseIcon },
+  data() {
+    return {
+      menuOpen: false,
+      scrolled: false,
+      hidden: false,
+      lastY: 0,
+      menus: mainMenus,
+    };
+  },
+  computed: {
+    solid() {
+      return this.scrolled || this.menuOpen;
     },
-    toggleNavbar(event) {
-      // Stop default behavior
-      event.preventDefault();
-      event.stopPropagation();
-
-      const navbarCollapse = document.getElementById("navbarNav");
-      const toggler = this.$refs.navbarToggler;
-
-      if (navbarCollapse) {
-        if (navbarCollapse.classList.contains("show")) {
-          // Tutup navbar
-          navbarCollapse.classList.remove("show");
-          navbarCollapse.classList.add("collapsing");
-
-          setTimeout(() => {
-            navbarCollapse.classList.remove("collapsing");
-          }, 350);
-
-          if (toggler) {
-            toggler.setAttribute("aria-expanded", "false");
-            toggler.classList.add("collapsed");
-          }
-        } else {
-          // Buka navbar
-          navbarCollapse.classList.remove("collapsing");
-          navbarCollapse.classList.add("show");
-
-          if (toggler) {
-            toggler.setAttribute("aria-expanded", "true");
-            toggler.classList.remove("collapsed");
-          }
-        }
-      }
+  },
+  watch: {
+    $route() {
+      this.closeMenu();
     },
   },
   mounted() {
-    // Tutup navbar ketika user klik di luar navbar
-    document.addEventListener("click", (event) => {
-      const navbar = document.querySelector(".navbar-collapse");
-      const toggler = document.querySelector(".navbar-toggler");
-      const navbarBrand = document.querySelector(".navbar-brand");
-
-      if (navbar && navbar.classList.contains("show")) {
-        // Jika klik di luar navbar, toggler, dan brand
-        if (
-          !navbar.contains(event.target) &&
-          !toggler.contains(event.target) &&
-          !navbarBrand.contains(event.target)
-        ) {
-          this.closeNavbar();
-        }
+    this._onScroll = () => {
+      const y = window.scrollY;
+      this.scrolled = y > 60;
+      const goingDown = y > this.lastY;
+      const shouldHide = goingDown && y > 160 && !this.menuOpen;
+      if (shouldHide !== this.hidden && !prefersReducedMotion()) {
+        gsap.to(this.$refs.navbar, {
+          yPercent: shouldHide ? -110 : 0,
+          duration: 0.45,
+          ease: "power3.out",
+        });
       }
-    });
-
-    // Initialize toggle state
-    const toggler = this.$refs.navbarToggler;
-    if (toggler) {
-      toggler.setAttribute("aria-expanded", "false");
-      toggler.classList.add("collapsed");
-    }
+      this.hidden = shouldHide;
+      this.lastY = y;
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+  },
+  beforeUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+  },
+  methods: {
+    isCurrent(item) {
+      return item.exact
+        ? this.$route.path === item.to
+        : this.$route.path.startsWith(item.to);
+    },
+    linkClass(item) {
+      const active = this.isCurrent(item);
+      if (active) {
+        return [
+          "after:absolute after:inset-x-0 after:bottom-0 after:h-[2.5px] after:rounded-full after:bg-amber-400",
+          this.solid ? "text-emerald-950" : "text-white",
+        ];
+      }
+      return this.solid
+        ? "text-slate-500 hover:text-emerald-950"
+        : "text-white/80 hover:text-white";
+    },
+    toggleMenu() {
+      this.menuOpen = !this.menuOpen;
+    },
+    closeMenu() {
+      this.menuOpen = false;
+    },
+    onMenuEnter(el, done) {
+      if (!el || !el.isConnected) return done();
+      if (prefersReducedMotion()) return done();
+      gsap.killTweensOf(el);
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, height: 0 },
+        {
+          autoAlpha: 1,
+          height: "auto",
+          duration: 0.35,
+          ease: "power3.out",
+          onComplete: () => {
+            if (el.isConnected) done();
+          },
+        }
+      );
+    },
+    onMenuLeave(el, done) {
+      if (!el || !el.isConnected) return done();
+      if (prefersReducedMotion()) return done();
+      gsap.killTweensOf(el);
+      gsap.to(el, {
+        autoAlpha: 0,
+        height: 0,
+        duration: 0.25,
+        ease: "power2.in",
+        onComplete: () => {
+          if (el.isConnected) done();
+        },
+      });
+    },
   },
 };
 </script>
 
 <style scoped>
-/* Use modern navbar styles from modern-theme.css */
-.navbar-brand {
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  text-decoration: none !important;
-  color: var(--text-dark) !important;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
 }
-
-.navbar-brand:hover {
-  text-decoration: none !important;
-  color: var(--primary-color) !important;
-}
-
-.navbar-brand .brand-name {
-  font-size: 1.1rem;
-  line-height: 1.2;
-}
-
-.navbar-brand .brand-subtitle {
-  font-size: 0.8rem;
-  line-height: 1;
-}
-
-.nav-link-content {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nav-link-content i {
-  font-size: 0.9rem;
-}
-
-.nav-link-content span {
-  font-size: 0.9rem;
-}
-
-.navbar-brand:hover {
-  transform: scale(1.05);
-}
-
-.brand-icon {
-  width: 50px;
-  height: 50px;
-  background: var(--secondary-color);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  color: white;
-  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.brand-subtitle {
-  font-size: 0.8rem;
-  opacity: 0.8;
-  font-weight: 400;
-}
-
-.nav-link {
-  position: relative;
-  border-radius: 25px;
-  margin: 0 0.25rem;
-  padding: 0.75rem 1.5rem !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: transparent;
-  overflow: hidden;
-}
-
-.nav-link::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-  transform-origin: left;
-}
-
-.nav-link:hover::before {
-  transform: scaleX(1);
-}
-
-.nav-link:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.nav-link.active {
-  background: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
-}
-
-.nav-link-content {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.nav-link-content i {
-  font-size: 1rem;
-  transition: transform 0.3s ease;
-}
-
-.nav-link:hover .nav-link-content i {
-  transform: scale(1.2);
-}
-
-.nav-link-content span {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.navbar-toggler {
-  border: none;
-  padding: 0.5rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.navbar-toggler:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.1);
-}
-
-.navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-}
-
-/* Mobile Responsive */
-@media (max-width: 991px) {
-  .navbar-collapse {
-    background: var(--primary-color);
-    margin-top: 1rem;
-    padding: 1rem;
-    border-radius: 15px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  }
-
-  .nav-link {
-    margin: 0.25rem 0;
-    text-align: center;
-  }
-
-  .brand-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-
-  .brand-name {
-    font-size: 1.1rem;
-  }
-
-  .brand-subtitle {
-    font-size: 0.75rem;
-  }
-}
-
-/* Animation for active states */
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.nav-link.active .nav-link-content i {
-  animation: pulse 2s infinite;
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>
