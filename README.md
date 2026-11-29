@@ -1,218 +1,235 @@
-# 🏘️ Website Profile Padukuhan Krapakan
+# 🏡 Website Profil Padukuhan Krapakan
 
-**🌐 Live Website: [https://padukuhankrapakan.biz.id/](https://padukuhankrapakan.biz.id/)**
+<p align="center">
+  <img src="https://img.shields.io/badge/Vue.js-3.x-42B883?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue.js" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Font_Awesome-6.x-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white" alt="Font Awesome" />
+</p>
 
-Website profil resmi Padukuhan Krapakan, Kelurahan Caturharjo, Kecamatan Pandak, Kabupaten Bantul, Daerah Istimewa Yogyakarta.
+<p align="center">
+  <strong>Platform Informasi Digital Padukuhan Krapakan</strong>
+  <br />
+  Kelurahan Caturharjo, Kecamatan Pandak, Kabupaten Bantul, Daerah Istimewa Yogyakarta.
+  <br /><br />
+  🌐 <a href="https://padukuhankrapakan.biz.id/"><strong>Visit Live Website</strong></a>
+</p>
 
-![Vue.js](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=flat&logo=vue.js&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?style=flat&logo=bootstrap&logoColor=white)
-![Font Awesome](https://img.shields.io/badge/Font%20Awesome-6.x-339AF0?style=flat&logo=fontawesome&logoColor=white)
+---
 
-## 📋 Tentang Proyek
+## 📖 Overview
 
-Website ini merupakan platform digital untuk memperkenalkan Padukuhan Krapakan kepada masyarakat luas. Website ini menyediakan informasi lengkap tentang demografi, fasilitas, kegiatan masyarakat, dan kontak yang dapat diakses oleh seluruh warga dan pengunjung.
+Website Profil Padukuhan Krapakan merupakan platform informasi digital yang dikembangkan untuk memperkenalkan potensi, identitas, dan kehidupan masyarakat Padukuhan Krapakan kepada publik.
 
-### 🎯 Tujuan
-- Memperkenalkan Padukuhan Krapakan secara digital
-- Menyediakan informasi terkini tentang kegiatan dan fasilitas
-- Meningkatkan transparansi dan komunikasi dengan masyarakat
-- Mempromosikan potensi dan keunggulan padukuhan
+Website ini menjadi pusat informasi mengenai profil wilayah, demografi penduduk, fasilitas umum, kegiatan masyarakat, serta informasi kontak perangkat padukuhan.
 
-## ✨ Fitur Utama
+Dibangun dengan pendekatan modern, responsif, dan mudah digunakan untuk memberikan pengalaman akses informasi yang optimal melalui berbagai perangkat.
 
-### 🏠 **Halaman Beranda**
-- Hero section dengan gambar dan deskripsi padukuhan
-- Statistik demografi terkini
-- Highlight kegiatan dan fasilitas utama
+## ✨ Features
 
-### 👥 **Profile Padukuhan**
-- Sejarah dan latar belakang
-- Data demografi lengkap (925 jiwa, 250 KK)
-- Mata pencaharian penduduk
-- Struktur organisasi
+| Feature | Description |
+|---|---|
+| 🏠 Home | Landing page dengan informasi dan statistik singkat padukuhan. |
+| 👥 Profile | Sejarah, demografi, mata pencaharian, dan struktur organisasi. |
+| 🏢 Facilities | Informasi fasilitas umum dan layanan masyarakat. |
+| 📅 Activities | Jadwal kegiatan rutin dan informasi aktivitas masyarakat. |
+| 🗺️ Village Map | Peta geografis, batas wilayah, dan landmark penting. |
+| 📞 Contact | Informasi kontak dan alamat perangkat padukuhan. |
 
-### 🏢 **Fasilitas & Layanan**
-- Masjid Al-Ridho
-- Pos Kesehatan
-- Balai Dukuh
-- Lapangan Olahraga
-- Sistem ikon FontAwesome yang modern
+### 🏠 Home
+- Modern hero section dengan visual identitas padukuhan.
+- Ringkasan statistik demografi.
+- Highlight fasilitas dan kegiatan masyarakat.
+- Navigasi intuitif menuju halaman informasi.
 
-### 📅 **Kegiatan Masyarakat**
-- Jadwal kegiatan minggu ini (auto-update)
-- Posyandu Balita (setiap tanggal 15)
-- Yasinan (setiap malam Jumat)
-- Perkumpulan Seluruh Krapakan (setiap 35 hari)
-- Integrasi Layanan Primer (setiap tanggal 21)
-- Kerja Bakti Masjid
+### 👥 Village Profile
+- Sejarah dan latar belakang padukuhan.
+- Data demografi: 925 jiwa dan 250 KK.
+- Informasi mata pencaharian penduduk.
+- Struktur organisasi pemerintahan padukuhan.
 
-### 🗺️ **Peta Dusun**
-- Lokasi geografis padukuhan
-- Batas wilayah dan landmark penting
+### 🏢 Facilities & Services
+Informasi fasilitas umum yang tersedia:
+- Masjid Al-Ridho.
+- Pos Kesehatan.
+- Balai Dukuh.
+- Lapangan Olahraga.
 
-### 📞 **Kontak**
-- Informasi Kepala Dukuh: Bp. Wahyu Tri Cahyono
-- Nomor telepon: 085875109561
-- Email: kepala.dukuh@padukuhankrapakan.my.id
-- Alamat lengkap
+### 📅 Community Activities
+Sistem informasi jadwal kegiatan rutin masyarakat:
+- Posyandu Balita — setiap tanggal 15.
+- Yasinan — setiap malam Jumat.
+- Perkumpulan Seluruh Krapakan — setiap 35 hari.
+- Integrasi Layanan Primer — setiap tanggal 21.
+- Kerja Bakti Masjid.
 
-## 🛠️ Teknologi yang Digunakan
+Dilengkapi perhitungan jadwal otomatis berdasarkan periode kegiatan.
 
-### Frontend Framework
-- **Vue.js 3** - Progressive JavaScript framework
-- **Vue Router** - Official router untuk Vue.js
-- **Vue CLI** - Standard tooling untuk Vue.js development
+### 🗺️ Village Map
+- Informasi lokasi geografis padukuhan.
+- Visualisasi batas wilayah.
+- Penanda fasilitas dan landmark penting.
 
-### UI/UX Framework
-- **Bootstrap 5** - CSS framework untuk responsive design
-- **Font Awesome 6** - Icon library
-- **CSS Custom Properties** - Modern CSS untuk theming
+### 📞 Contact Information
+Informasi kontak perangkat padukuhan untuk memudahkan komunikasi masyarakat.
 
-### Build Tools & Development
-- **Webpack** - Module bundler
-- **Babel** - JavaScript transpiler
-- **ESLint** - Code quality dan formatting
-- **Hot Module Replacement** - Development experience
+## 🛠️ Tech Stack
 
-### Deployment & Server Configuration
-- **Apache .htaccess** - URL rewriting untuk SPA
-- **IIS web.config** - Konfigurasi untuk Windows server
-- **Netlify _redirects** - Deployment ke Netlify
+### Frontend
+- **[Vue.js 3](https://vuejs.org/)** — Progressive JavaScript Framework.
+- **[Vue Router](https://router.vuejs.org/)** — Client-side routing.
+- **[Tailwind CSS](https://tailwindcss.com/)** — Utility-first CSS framework.
+- **[Font Awesome 6](https://fontawesome.com/)** — Icon library.
 
-## 🚀 Cara Menjalankan Proyek
+### Development Tools
+- **Node.js & npm** — Package management and runtime.
+- **Webpack** — Module bundling.
+- **Babel** — JavaScript transpilation.
+- **ESLint** — Code quality and consistency.
 
-### Prasyarat
-- Node.js (versi 14.x atau lebih tinggi)
-- npm atau yarn
-- Git
+## 🚀 Getting Started
+
+Ikuti langkah berikut untuk menjalankan proyek secara lokal.
+
+### Prerequisites
+
+Pastikan perangkat telah memiliki:
+- Node.js (versi 14 atau lebih baru).
+- npm atau Yarn.
+- Git.
 
 ### 1. Clone Repository
+
 ```bash
 git clone https://github.com/DzakaAl/Web-Profile-Padukuhan-Krapakan.git
+
 cd Web-Profile-Padukuhan-Krapakan
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
-### 3. Development Server
+### 3. Run Development Server
+
 ```bash
 npm run serve
 ```
-Website akan berjalan di `http://localhost:8080`
 
-### 4. Build untuk Production
+Aplikasi dapat diakses melalui:
+
+```text
+http://localhost:8080
+```
+
+### 4. Build for Production
+
 ```bash
 npm run build
 ```
-File hasil build akan tersimpan di folder `dist/`
 
-### 5. Lint dan Format Code
+Hasil build production akan tersedia di direktori `dist/`.
+
+### 5. Lint
+
 ```bash
 npm run lint
 ```
 
-## 📁 Struktur Proyek
+## 📂 Project Structure
 
-```
+```text
 Web-Profile-Padukuhan-Krapakan/
-├── public/                     # Static assets
-│   ├── index.html             # HTML template
-│   ├── .htaccess              # Apache configuration
-│   ├── web.config             # IIS configuration
-│   ├── _redirects             # Netlify configuration
-│   └── *.png                  # Images dan assets
+├── public/
+│   ├── index.html
+│   ├── favicon.ico
+│   └── assets/
+│
 ├── src/
-│   ├── components/            # Vue components
+│   ├── assets/
+│   │   └── styles/
+│   ├── components/
 │   │   ├── NavbarComponent.vue
 │   │   └── FooterComponent.vue
-│   ├── views/                 # Page components
+│   ├── views/
 │   │   ├── HomeView.vue
 │   │   ├── ProfileView.vue
 │   │   ├── FasilitasView.vue
 │   │   ├── KegiatanView.vue
 │   │   ├── PetaDusunView.vue
 │   │   └── KontakView.vue
-│   ├── router/               # Vue Router configuration
+│   ├── router/
 │   │   └── index.js
-│   ├── services/             # API services
+│   ├── services/
 │   │   └── api.js
-│   ├── assets/               # Stylesheets dan assets
-│   │   └── style.css
-│   ├── App.vue               # Root component
-│   └── main.js               # Application entry point
-├── package.json              # Dependencies dan scripts
-├── vue.config.js             # Vue CLI configuration
-├── .gitignore               # Git ignore rules
-└── README.md                # Documentation (file ini)
+│   ├── App.vue
+│   └── main.js
+│
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+├── vue.config.js
+└── README.md
 ```
 
-## 🎨 Fitur Khusus
+*Struktur di atas merupakan gambaran struktur proyek. Sesuaikan dengan file aktual di repository.*
 
-### 📱 **Responsive Design**
-- Mobile-first approach
-- Optimized untuk semua ukuran layar
-- Touch-friendly navigation
+## 🎨 Design & User Experience
 
-### ⚡ **Performance Optimized**
-- Lazy loading untuk rute
-- Optimized bundle size
-- Fast loading dengan code splitting
+Website dirancang dengan memperhatikan beberapa prinsip berikut:
 
-### 🔄 **Auto-Update Schedule**
-- Jadwal kegiatan ter-update otomatis setiap hari
-- Sistem perhitungan kegiatan berulang
-- Real-time countdown untuk event khusus
-
-### 🎯 **User Experience**
-- Smooth page transitions
-- Auto scroll to top saat pindah halaman
-- Loading states dan error handling
-- Toast notifications
+- **Responsive Design** — Optimal untuk desktop, tablet, dan smartphone.
+- **Utility-First Styling** — Menggunakan Tailwind CSS untuk pengelolaan styling yang konsisten.
+- **Modern Interface** — Tampilan bersih, minimalis, dan mudah dipahami.
+- **Smooth Navigation** — Navigasi antarhalaman menggunakan Vue Router.
+- **Performance** — Mendukung lazy loading dan optimasi aset.
+- **Accessibility** — Memperhatikan keterbacaan dan kemudahan interaksi.
 
 ## 🌐 Deployment
 
-### Netlify (Recommended)
-1. Connect repository ke Netlify
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. File `_redirects` sudah dikonfigurasi untuk SPA routing
+Website dapat di-deploy menggunakan GitHub Pages dengan custom domain.
 
-### Apache Server
-1. Upload folder `dist` ke web server
-2. File `.htaccess` sudah dikonfigurasi untuk URL rewriting
-3. Pastikan mod_rewrite enabled
+### GitHub Pages
 
-### IIS Server
-1. Upload folder `dist` ke IIS
-2. File `web.config` sudah dikonfigurasi untuk URL rewriting
+1. Hubungkan repository ke GitHub Pages.
+2. Konfigurasikan build process untuk menghasilkan folder `dist/`.
+3. Atur deployment menggunakan GitHub Actions.
+4. Tambahkan custom domain melalui pengaturan **Settings → Pages**.
+5. Konfigurasikan DNS domain agar mengarah ke GitHub Pages.
+6. Aktifkan HTTPS setelah verifikasi DNS berhasil.
 
-## 👥 Kontributor
+**Live Website:** https://padukuhankrapakan.biz.id/
 
-- **DzakaAl** - Initial development dan maintenance
-- **A  ** - 
-- **Padukuhan Krapakan** - Content dan requirements
+> Catatan: Pastikan konfigurasi Vue Router, base URL, dan fallback SPA sudah disesuaikan dengan lingkungan deployment.
 
-## 📞 Kontak & Support
+## 👥 Contributors
 
-Untuk pertanyaan, saran, atau pelaporan bug:
+- **[DzakaAl](https://github.com/DzakaAl)** — Initial Development & Maintenance.
+- **A** — Contributor.
+- **Padukuhan Krapakan** — Content & Requirements.
 
-- **GitHub Issues**: [Issues Page](https://github.com/DzakaAl/Web-Profile-Padukuhan-Krapakan/issues)
-- **Email**: dzakaal10@gmail.com
-- **Padukuhan Contact**: kepala.dukuh@padukuhankrapakan.my.id
+## 📬 Contact & Support
 
-## 📄 Lisensi
+Jika menemukan kendala, memiliki saran, atau ingin berkontribusi, silakan hubungi melalui:
 
-Proyek ini dibuat untuk kepentingan publik Padukuhan Krapakan. Silakan gunakan dan modifikasi sesuai kebutuhan dengan tetap mencantumkan credit kepada pengembang.
+- **GitHub:** [DzakaAl](https://github.com/DzakaAl)
+- **Repository Issues:** [Report an Issue](https://github.com/DzakaAl/Web-Profile-Padukuhan-Krapakan/issues)
+- **Email:** dzakaal10@gmail.com
+- **Website:** https://padukuhankrapakan.biz.id/
 
-## 🙏 Terima Kasih
+## 📄 License
 
-Terima kasih kepada seluruh warga Padukuhan Krapakan yang telah memberikan dukungan dan masukan untuk pengembangan website ini.
+Proyek ini dikembangkan untuk mendukung digitalisasi informasi dan pelayanan masyarakat Padukuhan Krapakan.
+
+Penggunaan dan modifikasi diperbolehkan untuk kepentingan publik dengan tetap mencantumkan atribusi kepada pengembang.
 
 ---
 
-**© 2025 Padukuhan Krapakan - Kelurahan Caturharjo, Pandak, Bantul, DIY**
-
-*Website ini untuk kemajuan dan transparansi Padukuhan Krapakan*
+<p align="center">
+  <strong>© 2025 Padukuhan Krapakan</strong>
+  <br />
+  <sub>Digital Information Platform · Caturharjo, Pandak, Bantul, Yogyakarta</sub>
+  <br /><br />
+  Made with ❤️ for Padukuhan Krapakan
+</p>
