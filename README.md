@@ -1,6 +1,6 @@
 # 🏘️ Website Profile Padukuhan Krapakan
 
-**🌐 Live Website: [https://padukuhankrapakan.my.id](https://padukuhankrapakan.my.id)**
+**🌐 Live Website: [https://padukuhankrapakan.biz.id/](https://padukuhankrapakan.biz.id/)**
 
 Website profil resmi Padukuhan Krapakan, Kelurahan Caturharjo, Kecamatan Pandak, Kabupaten Bantul, Daerah Istimewa Yogyakarta.
 
