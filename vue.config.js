@@ -8,7 +8,7 @@ module.exports = defineConfig({
     host: "localhost",
     historyApiFallback: true, // Enable history API fallback for dev server
   },
-  publicPath: process.env.NODE_ENV === "production" ? "./" : "/",
+  publicPath: "/",
 
   // Ensure proper build configuration
   configureWebpack: {
